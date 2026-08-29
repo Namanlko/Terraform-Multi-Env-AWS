@@ -1,19 +1,29 @@
 variable "my-env" {
-    description = "This is the environment for my Infra."
-    type = string
+  description = "Environment name prefix (dev / stg / prd)"
+  type        = string
 }
 
 variable "ami-id" {
-    description = "This is the AMI ID for EC2."
-    type = string
+  description = "AMI ID for the EC2 instance(s)"
+  type        = string
 }
 
 variable "instance-type" {
-    description = "This is the Instance Type for EC2."
-    type = string
+  description = "Instance type for the EC2 instance(s)"
+  type        = string
 }
 
 variable "instance-count" {
-    description = "This is the count of Instance for EC2."
-    type = number
+  description = "Number of EC2 instances to create in this environment"
+  type        = number
+}
+
+variable "key-name" {
+  description = "Name of the AWS key pair to attach to each instance"
+  type        = string
+}
+
+variable "security-groups" {
+  description = "List of security group names to attach to each instance"
+  type        = list(string)
 }

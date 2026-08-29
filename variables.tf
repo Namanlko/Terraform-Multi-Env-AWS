@@ -1,20 +1,21 @@
-# Variable for AMI ID of EC2
+# Root-level variables shared across all environments
+
 variable "ami_id" {
-    type = string
-    description = "AMI ID for EC2"
-    default = "ami-07062e2a343acc423"
+  type        = string
+  description = "AMI ID used for EC2 instances in every environment"
+  default     = "ami-07062e2a343acc423"
 }
 
-# Variable for Instance Type of EC2
 variable "instance_type" {
-    type = string
-    description = "Instance Type for EC2"
-    default = "t3.micro"
+  type        = string
+  description = "Instance type used for EC2 instances in every environment"
+  default     = "t3.micro"
 }
 
-# Variable for Dynamo DB Table name
-variable "dynamodb_name" {
-    type = string
-    description = "Dynamo DB Table Name"
-    default = "terraform-dynamodb-table"
+# Path to your PUBLIC key file (never commit the private key).
+# Generate one locally with: ssh-keygen -t rsa -b 2048 -f terra-key
+variable "public_key_path" {
+  type        = string
+  description = "Path to the SSH public key (.pub) file used for EC2 access"
+  default     = "./terra-key.pub"
 }
